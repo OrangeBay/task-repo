@@ -28,11 +28,11 @@ class ProductSerializer(serializers.ModelSerializer):
             'length', 'reviews', 'average_rating', 'is_favorite'
         ]
 
-    def get_average_rating(self, obj):
+    def get_average_rating(self, obj: Product) -> float:
         avg = obj.reviews.aggregate(Avg('rating')).get('rating__avg')
-        return round(avg, 1) if avg else 0
+        return round(avg, 1) if avg else 0.0
 
-    def get_is_favorite(self, obj):
+    def get_is_favorite(self, obj: Product) -> bool:
         user = self.context.get('request').user
         if user and user.is_authenticated:
             return Favorite.objects.filter(user=user, product=obj).exists()
